@@ -248,27 +248,16 @@ def roles_requeridos(*roles):
 # (blueprint, etiqueta, ícono)
 NAV = {
     "admin": [
-        ("inicio", "Panel general", "panel"),
-        ("empleados", "Empleados", "empleados"),
-        ("usuarios", "Gestión de usuarios", "usuarios"),
-        ("comisiones", "Comisiones", "comisiones"),
         ("agenda", "Agenda", "agenda"),
         ("servicio", "Servicios", "servicios"),
-        ("facturacion", "Facturación", "facturacion"),
-        ("reportes", "Reportes", "reportes"),
     ],
     "empleado": [
-        ("inicio", "Inicio", "inicio"),
         ("agenda", "Mi agenda", "mi-agenda"),
         ("servicio", "Servicio", "servicio"),
-        ("recibos", "Mis Recibos", "recibos"),
     ],
     "cliente": [
-        ("inicio", "Inicio", "inicio"),
         ("agenda", "Mi agenda", "mi-agenda"),
         ("servicio", "Servicio", "servicio"),
-        ("empleados", "Empleados", "empleados"),
-        ("recibos", "Mis Recibos", "recibos"),
     ],
 }
 

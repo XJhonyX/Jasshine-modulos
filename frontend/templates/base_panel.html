@@ -37,11 +37,6 @@
   </div>
 
   <div class="nav-group sidebar-foot">
-    {% if usuario.rol == 'admin' %}<div class="nav-label">CUENTA</div>{% endif %}
-    <a class="nav-item{{ ' active' if request.blueprint == 'configuracion' }}" href="{{ url_for('configuracion.index') }}"{% if request.blueprint == 'configuracion' %} aria-current="page"{% endif %}>
-      {{ ICONS['configuracion'] }}
-      Configuración
-    </a>
     <form method="post" action="{{ url_for('auth.logout') }}" class="logout-form">
       {{ csrf() }}
       <button type="submit" class="nav-item nav-button">

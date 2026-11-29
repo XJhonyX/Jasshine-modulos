@@ -105,7 +105,7 @@ def api_perfil():
 @bp.route("/login", methods=["GET", "POST"])
 def login():
     if usuario_actual():
-        return redirect(url_for("inicio.index"))
+        return redirect(url_for("servicio.index"))
 
     email, rol, error = "", "", None
     if request.method == "POST":
@@ -128,7 +128,7 @@ def login():
             if valido and verificar_password(usuario, password):
                 db.session.commit()
                 iniciar_sesion(usuario)
-                return redirect(url_for("inicio.index"))
+                return redirect(url_for("servicio.index"))
             db.session.rollback()
             error = MENSAJE_LOGIN_FALLIDO
 
@@ -138,7 +138,7 @@ def login():
 @bp.route("/registro", methods=["GET", "POST"])
 def registro():
     if usuario_actual():
-        return redirect(url_for("inicio.index"))
+        return redirect(url_for("servicio.index"))
 
     nombre, email, error = "", "", None
     if request.method == "POST":
@@ -157,7 +157,7 @@ def registro():
             db.session.commit()
             iniciar_sesion(usuario)
             flash(f"¡Bienvenido, {usuario.primer_nombre}! Tu cuenta fue creada.", "ok")
-            return redirect(url_for("inicio.index"))
+            return redirect(url_for("servicio.index"))
 
     return render_template("auth/registro.html", nombre=nombre, email=email, error=error)
 

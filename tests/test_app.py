@@ -143,6 +143,19 @@ def test_logout_cierra_la_sesion(app):
     assert r.status_code == 302 and "/login" in r.headers["Location"]
 
 
+def test_login_inicia_en_servicios_y_oculta_modulos_no_seleccionados(app):
+    c = app.test_client()
+    registrar(c)
+    assert c.get("/login").status_code == 302
+    html = texto(c.get("/servicio/"))
+    assert 'href="/agenda/' in html
+    assert 'href="/servicio/' in html
+    assert 'href="/inicio/' not in html
+    assert 'href="/empleados/' not in html
+    assert 'href="/recibos/' not in html
+    assert 'href="/configuracion/' not in html
+
+
 def test_permisos_por_rol(app):
     anon = app.test_client()
     assert anon.get("/inicio/").status_code == 302
